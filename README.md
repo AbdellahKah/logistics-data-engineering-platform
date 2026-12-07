@@ -1,6 +1,20 @@
 # Logistics Data Engineering Platform
 
+[![CI](https://github.com/AbdellahKah/logistics-data-engineering-platform/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AbdellahKah/logistics-data-engineering-platform/actions/workflows/ci.yml) [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/) [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/) [![Live demo](https://img.shields.io/badge/Live_demo-Dashboard-238636)](https://abdellahkah.github.io/logistics-data-engineering-platform/demo/)
+
+**[Explore the live dashboard →](https://abdellahkah.github.io/logistics-data-engineering-platform/demo/)** · [Validation results](docs/validation.md) · [BI integration](docs/powerbi.md)
+
 An independent, synthetic-data portfolio demonstration of common logistics data engineering, commercial reporting and parcel exception monitoring patterns. It is not a copy of a former employer's production systems, and is not affiliated with any logistics company.
+
+## At a glance
+
+| Validation | Result |
+| --- | --- |
+| Local automated tests | 15 passed, including PostgreSQL integration |
+| Remote CI | All three initial jobs passed ([workflow run](https://github.com/AbdellahKah/logistics-data-engineering-platform/actions/runs/47818761724)) |
+| Synthetic reporting | 342 analytical rows reconciled across four datasets |
+| PostgreSQL BI layer | Eight typed historical and latest-snapshot views |
+| Public demo | Static HTML dashboard hosted on GitHub Pages |
 
 ## Architecture
 
@@ -58,7 +72,7 @@ The process starts a temporary HTTP service on an ephemeral loopback port, retri
 
 ## Demo preview
 
-[Open the generated synthetic dashboard source](docs/demo/index.html) or download that HTML file and open it locally in a browser. The file is a static, self-contained preview (no external requests).
+[Explore the live synthetic dashboard](https://abdellahkah.github.io/logistics-data-engineering-platform/demo/) in your browser, or [download the HTML source](docs/demo/index.html) for offline use. The file is a static, self-contained preview (no external requests).
 
 ## Engineering features
 
@@ -72,12 +86,12 @@ The process starts a temporary HTTP service on an ephemeral loopback port, retri
 
 ## PostgreSQL BI views
 
-After publication, run `python -m logistics.bi` with the demo PostgreSQL DSN in `LOGISTICS_DATABASE`. Eight typed views expose historical and latest snapshots. See [BI integration and DAX measures](docs/powerbi.md). All eight views were installed and the four latest-snapshot row counts were reconciled on PostgreSQL 16. The disposable PostgreSQL integration test also passed on Ubuntu. Remote CI validation remains pending.
+After publication, run `python -m logistics.bi` with the demo PostgreSQL DSN in `LOGISTICS_DATABASE`. Eight typed views expose historical and latest snapshots. See [BI integration and DAX measures](docs/powerbi.md). All eight views were installed and the four latest-snapshot row counts were reconciled on PostgreSQL 16. The disposable PostgreSQL integration test also passed on Ubuntu. The initial remote CI run passed all three jobs (Python 3.10, Python 3.12 and PostgreSQL 16).
 
 ## Scope and limitations
 
-All data are fabricated. No real company APIs, credentials, customer records, source code, performance figures or BI binaries are included. The pipeline ingests local synthetic fixtures or a loopback-only paginated mock HTTP API. It never connects to a real CRM. CSV reports can be imported into Power BI; no native Power BI project is included. SQLite tests cover the default demo. A PostgreSQL integration test runs against a fresh disposable database when LOGISTICS_TEST_POSTGRES is set; a GitHub Actions service job is configured but has not yet run remotely. Database and filesystem publication are separate transactions, not one distributed atomic operation. A database commit can succeed before report directory publication; a rerun into a fresh output directory repairs that case. Snapshot comparisons are observed differences, not complete CRM audit trails. Reporting uses UTC midnight demo cutoffs.
+All data are fabricated. No real company APIs, credentials, customer records, source code, performance figures or BI binaries are included. The pipeline ingests local synthetic fixtures or a loopback-only paginated mock HTTP API. It never connects to a real CRM. CSV reports can be imported into Power BI; no native Power BI project is included. SQLite tests cover the default demo. A PostgreSQL integration test runs against a fresh disposable database when LOGISTICS_TEST_POSTGRES is set; the initial GitHub Actions PostgreSQL service job passed remotely. Database and filesystem publication are separate transactions, not one distributed atomic operation. A database commit can succeed before report directory publication; a rerun into a fresh output directory repairs that case. Snapshot comparisons are observed differences, not complete CRM audit trails. Reporting uses UTC midnight demo cutoffs.
 
 See [local validation results](docs/validation.md) and [metric definitions](docs/metrics.md) for business rules. This is a new demonstration implementation, not a claim that these exact files were used in an internship. No third-party company materials should be added without explicit authorization and review.
 
-No license is assigned by this draft. The repository owner should review the code and confirm publication/licensing rights before selecting a license or publishing.
+No license is currently assigned. Public visibility does not grant permission to reuse, modify or redistribute the code; a license will be added after ownership and licensing rights are confirmed.
